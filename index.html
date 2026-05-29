@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roman Frost — Master's Funding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --border: #e8e5df;
+      --text: #1a1814;
+      --muted: #6b6760;
+      --faint: #9c9890;
+      --accent: #1a1814;
+      --bar-bg: #e8e5df;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 0 1rem 4rem;
+    }
+
+    header {
+      text-align: center;
+      padding: 3.5rem 1rem 2rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--faint);
+      margin-bottom: 0.75rem;
+    }
+    header h1 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    header p {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .wrapper {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Video placeholder */
+    .video-placeholder {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      aspect-ratio: 16/9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--faint);
+      font-size: 14px;
+      margin-bottom: 2rem;
+    }
+    .video-placeholder .icon { font-size: 2.5rem; }
+
+    /* YouTube embed (hidden until you add your video ID) */
+    .video-embed {
+      display: none;
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #000;
+      border: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+    .video-embed iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: 0;
+    }
+
+    /* Funding bar */
+    .goal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 2rem;
+    }
+    .goal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .goal-label { font-size: 13px; color: var(--muted); }
+    .goal-numbers { font-size: 14px; color: var(--muted); }
+    .goal-numbers strong { font-size: 1.25rem; font-weight: 500; color: var(--text); }
+    .track {
+      height: 10px;
+      background: var(--bar-bg);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 0.4rem;
+    }
+    .fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 99px;
+      transition: width 0.5s ease;
+    }
+    .pct { font-size: 12px; color: var(--faint); text-align: right; }
+
+    /* Photos */
+    .section-title {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .photos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 2rem;
+    }
+    .photos img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .photo-placeholder {
+      aspect-ratio: 4/3;
+      background: var(--bar-bg);
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--faint);
+      font-size: 12px;
+    }
+
+    /* Story */
+    .story {
+      font-size: 15px;
+      line-height: 1.9;
+      color: var(--muted);
+      background: var(--surface);
+      border-left: 3px solid var(--text);
+      border-radius: 0 10px 10px 0;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+
+    /* Payment */
+    .pay-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+    .pay-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem 1rem;
+      text-align: center;
+    }
+    .pay-icon { font-size: 1.75rem; margin-bottom: 8px; }
+    .pay-name { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+    .pay-handle {
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      background: var(--bar-bg);
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 4px 10px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--sans);
+      font-size: 11px;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+      color: var(--muted);
+      transition: background 0.15s, color 0.15s;
+    }
+    .copy-btn:hover { background: var(--bar-bg); color: var(--text); }
+    .copy-btn.copied { color: #2d7a4f; border-color: #2d7a4f; }
+
+    .note {
+      font-size: 12px;
+      color: var(--faint);
+      text-align: center;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    /* Highlights */
+    .highlights {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+    .highlight-item { display: flex; flex-direction: column; gap: 2px; }
+    .highlight-num { font-size: 1.4rem; font-weight: 500; }
+    .highlight-desc { font-size: 12px; color: var(--muted); }
+
+    footer {
+      text-align: center;
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--muted);
+      margin-top: 2.5rem;
+    }
+
+    @media (max-width: 480px) {
+      .photos { grid-template-columns: repeat(2, 1fr); }
+      .goal-top { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <p class="eyebrow">Master's funding campaign</p>
+    <h1>Help Roman Frost reach the finish line</h1>
+    <p>
+      From the German Alps to Salt Lake City — a decade of elite skiing,
+      a 3.9 GPA, and one last goal: a Master's in Finance at the University of Utah.
+    </p>
+  </header>
+
+  <div class="wrapper">
+
+    <!-- VIDEO — add your YouTube ID to src below, then swap display: none / block -->
+    <div class="video-placeholder" id="videoPlaceholder">
+      <span class="icon">🎬</span>
+      <span>Video coming soon</span>
+    </div>
+    <div class="video-embed" id="videoEmbed">
+      <iframe
+        src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
+        title="Roman Frost — my story"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <!-- FUNDING BAR -->
+    <div class="goal-card">
+      <div class="goal-top">
+        <span class="goal-label">Funding progress</span>
+        <span class="goal-numbers">
+          <strong id="raisedDisplay"></strong>
+          <span> raised of </span>
+          <strong id="goalDisplay"></strong>
+        </span>
+      </div>
+      <div class="track"><div class="fill" id="fillBar"></div></div>
+      <p class="pct" id="pctLabel"></p>
+    </div>
+
+    <!-- QUICK STATS -->
+    <div class="highlights">
+      <div class="highlight-item">
+        <span class="highlight-num">🎿 10+</span>
+        <span class="highlight-desc">Years competing at national & international level</span>
+      </div>
+      <div class="highlight-item">
+        <span class="highlight-num">🎓 3.9</span>
+        <span class="highlight-desc">GPA — BS Finance & Economics, Westminster University</span>
+      </div>
+      <div class="highlight-item">
+        <span class="highlight-num">🏆 1st</span>
+        <span class="highlight-desc">World Pro Ski Tour, Aspen & multiple German titles</span>
+      </div>
+    </div>
+
+    <!-- PHOTOS -->
+    <p class="section-title">My journey in photos</p>
+    <div class="photos">
+      <!-- Replace with your own images: <img src="photo1.jpg" alt="..." /> -->
+      <div class="photo-placeholder">Add photo</div>
+      <div class="photo-placeholder">Add photo</div>
+      <div class="photo-placeholder">Add photo</div>
+    </div>
+
+    <!-- STORY -->
+    <p class="section-title">My story</p>
+    <p class="story">
+      I grew up in Münster, northern Germany — no mountains, no Alps — but skiing became my entire life from age four. I trained once a week on an indoor hill built on a coal mine, drove eight hours with my family every weekend to race, and at ten years old moved to Bavaria alone to attend an Elite Sports School. I became German champion in my age group that first season, went on to represent Germany at the international level, and competed at European Cups and Junior World Championships.
+      <br /><br />
+      But I always wanted more than sport. In 2023 I moved to Salt Lake City to do what the German system doesn't allow — compete and study at the same time. I finished my undergraduate degree at Westminster University in just three years with a 3.9 GPA. Then the ski program was cut. My teammates found a way forward. I was the only one left without one, because I had already graduated — so no scholarship, no bridge, nothing.
+      <br /><br />
+      I still have one year of athletic eligibility and one clear goal: the Master of Finance at the University of Utah. The program costs $39,000. I've put together $25,000 on my own. I just need help closing the final gap.
+    </p>
+
+    <hr />
+
+    <!-- PAYMENT -->
+    <p class="section-title">Support Roman directly</p>
+    <div class="pay-grid">
+
+      <div class="pay-card">
+        <div class="pay-icon">⚡</div>
+        <p class="pay-name">Zelle</p>
+        <span class="pay-handle" id="zelle">(385) 775-3975</span><br />
+        <button class="copy-btn" onclick="copyText('zelle', this)">📋 Copy</button>
+      </div>
+
+      <!-- Uncomment and fill in when you're ready to add more:
+
+      <div class="pay-card">
+        <div class="pay-icon">💸</div>
+        <p class="pay-name">Venmo</p>
+        <span class="pay-handle" id="venmo">@your-venmo</span><br />
+        <button class="copy-btn" onclick="copyText('venmo', this)">📋 Copy</button>
+      </div>
+
+      <div class="pay-card">
+        <div class="pay-icon">💵</div>
+        <p class="pay-name">Cash App</p>
+        <span class="pay-handle" id="cashapp">$your-cashtag</span><br />
+        <button class="copy-btn" onclick="copyText('cashapp', this)">📋 Copy</button>
+      </div>
+
+      <div class="pay-card">
+        <div class="pay-icon">🅿️</div>
+        <p class="pay-name">PayPal</p>
+        <span class="pay-handle" id="paypal">your@email.com</span><br />
+        <button class="copy-btn" onclick="copyText('paypal', this)">📋 Copy</button>
+      </div>
+
+      -->
+
+    </div>
+
+    <p class="note">
+      Every dollar goes directly toward tuition for the Master of Finance at the University of Utah.<br />
+      No platform fees via Zelle — 100% reaches Roman.
+    </p>
+
+    <footer>One more push to the finish line — thank you ✦</footer>
+
+  </div>
+
+  <script>
+    // ── UPDATE THESE WHEN YOUR NUMBERS CHANGE ──
+    const RAISED = 0;       // how much you've received so far
+    const GOAL   = 10000;   // your funding target
+    // ───────────────────────────────────────────
+
+    const pct = RAISED === 0 ? 0 : Math.min(100, Math.round((RAISED / GOAL) * 100));
+    document.getElementById('fillBar').style.width = pct + '%';
+    document.getElementById('pctLabel').textContent = pct + '% funded';
+    document.getElementById('raisedDisplay').textContent = '$' + RAISED.toLocaleString();
+    document.getElementById('goalDisplay').textContent = '$' + GOAL.toLocaleString();
+
+    function copyText(id, btn) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = '✅ Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+  </script>
+
+</body>
+</html>
